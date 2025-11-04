@@ -33,7 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun AddButton(
-    width: Int,
+    width: Float,
+    text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -57,7 +58,7 @@ fun AddButton(
         Button(
             onClick = onClick,
             modifier = Modifier
-                .fillMaxWidth() // Button fills the Box
+                .fillMaxWidth(width) // Button fills the Box
                 .height(45.dp),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
@@ -76,9 +77,9 @@ fun AddButton(
                 )
                 Spacer(modifier = Modifier.width(15.dp))
                 // You probably want a Text composable here too.
-                Text(text = "Add Player" ,
+                Text(text = text ,
                     //fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp)
+                    fontSize = 20.sp * width)
             }
         }
     }

@@ -21,9 +21,12 @@ import androidx.compose.ui.unit.dp
 import com.rummyscorer.ui.components.AddButton
 import com.rummyscorer.ui.components.TopContent
 import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun MainScreen() {
@@ -32,14 +35,15 @@ fun MainScreen() {
     ) {
         val PurpleBlueGradient = Brush.linearGradient(
             colors = listOf(
-                Color(0xFF795FA1),
-                Color(0xFF04BADE)  // blue side
+                Color(0xFF9966CC),
+
+                Color(0xFF6395EE)  // blue side
             )
         )
         TopContent()
         Spacer(modifier = Modifier.height(25.dp))
-        AddButton(0, {}, Modifier)
-        Spacer(modifier = Modifier.height(175.dp))
+        AddButton(1f,"Add Player", {}, Modifier)
+        Spacer(modifier = Modifier.height(100.dp))
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(100.dp)) // Clip the Box to get rounded corners
@@ -62,7 +66,24 @@ fun MainScreen() {
                         .size(150.dp) // The size of the icon itself
                         .padding(35.dp) // Padding inside the Card
                 )
+
             }
         }
+        Spacer(modifier = Modifier.height(5.dp))
+        Text(
+            "No Players Yet",
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Thin,
+            color = Color.Black
+        )
+
+        Text(
+            "Add your first player to start tracking scores",
+            modifier = Modifier,
+            fontSize = 10.sp,
+            color = Color.Gray
+        )
+        Spacer(modifier = Modifier.height(20.dp))
+        AddButton(0.6f, "Add First Player",{}, Modifier)
     }
 }
