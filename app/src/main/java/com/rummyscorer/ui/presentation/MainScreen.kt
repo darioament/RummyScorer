@@ -22,6 +22,10 @@ import com.rummyscorer.ui.components.AddButton
 import com.rummyscorer.ui.components.TopContent
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -30,6 +34,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun MainScreen() {
+    var showPlayerDialog by remember { mutableStateOf(false) }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -84,6 +89,11 @@ fun MainScreen() {
             color = Color.Gray
         )
         Spacer(modifier = Modifier.height(20.dp))
-        AddButton(0.6f, "Add First Player",{}, Modifier)
+        AddButton(0.6f, "Add First Player",{showPlayerDialog = true}, Modifier)
+    }
+    if(showPlayerDialog){
+        PlayerDialog(
+            {showPlayerDialog = false}
+        )
     }
 }
