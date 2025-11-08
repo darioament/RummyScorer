@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -46,13 +47,19 @@ fun PlayerDialog(
 ) {
     var playerName by remember { mutableStateOf("") }
     val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
 
     val textFieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = if (playerName.isNotEmpty()) Color.Gray else MaterialTheme.colorScheme.primary,
         unfocusedBorderColor = if (playerName.isNotEmpty()) Color.Gray else MaterialTheme.colorScheme.outline
     )
 
-    Dialog(onDismissRequest = onDismissRequest) {
+    Dialog( onDismissRequest = {
+
+        focusManager.clearFocus()
+        keyboardController?.hide()
+        onDismissRequest()
+    }) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,7 +129,8 @@ fun PlayerDialog(
                             .background(
                                 brush = PurpleBlueGradient,
                                 shape = RoundedCornerShape(8.dp)
-                            )
+                            ),
+
                     ) {
                         Button(
                             onClick = {},
@@ -143,7 +151,7 @@ fun PlayerDialog(
                     }
 
                     Button(
-                        onClick = {},
+                        onClick = { },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(
