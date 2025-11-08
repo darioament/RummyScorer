@@ -42,10 +42,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun MainScreen() {
+fun MainScreen(onNavigateToGame: () -> Unit) {
     var showPlayerDialog by remember { mutableStateOf(false) }
-    val focusManager = LocalFocusManager.current
-    val keyboardController = LocalSoftwareKeyboardController.current
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -105,11 +104,8 @@ fun MainScreen() {
     }
     if(showPlayerDialog){
         PlayerDialog(
-            onDismissRequest = {
-                focusManager.clearFocus()
-                keyboardController?.hide()
-                showPlayerDialog = false
-            }
+            onDismissRequest = { showPlayerDialog = false },
+            onNavigateToGameScreen = onNavigateToGame
         )
     }
 }

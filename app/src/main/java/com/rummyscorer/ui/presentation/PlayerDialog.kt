@@ -43,11 +43,13 @@ val PurpleBlueGradient = Brush.linearGradient(
 @Composable
 fun PlayerDialog(
     onDismissRequest: () -> Unit,
+    onNavigateToGameScreen: () -> Unit,
     //gameViewModel: GameViewModel
 ) {
     var playerName by remember { mutableStateOf("") }
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
+    var showGameScreen by remember { mutableStateOf(false) }
 
     val textFieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = if (playerName.isNotEmpty()) Color.Gray else MaterialTheme.colorScheme.primary,
@@ -55,7 +57,6 @@ fun PlayerDialog(
     )
 
     Dialog( onDismissRequest = {
-
         focusManager.clearFocus()
         keyboardController?.hide()
         onDismissRequest()
@@ -133,7 +134,7 @@ fun PlayerDialog(
 
                     ) {
                         Button(
-                            onClick = {},
+                            onClick = onNavigateToGameScreen ,
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(
@@ -151,7 +152,7 @@ fun PlayerDialog(
                     }
 
                     Button(
-                        onClick = { },
+                        onClick = { showGameScreen = true  },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(

@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.rummyscorer.ui.navigation.AppNavHost
 import com.rummyscorer.ui.presentation.MainScreen
 import com.rummyscorer.ui.theme.RummyScorerTheme
 
@@ -20,7 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RummyScorerTheme {
-                    MainScreen()
+                AppNavHost()
             }
         }
     }
