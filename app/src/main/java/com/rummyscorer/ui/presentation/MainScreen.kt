@@ -57,7 +57,7 @@ fun MainScreen(onNavigateToGame: () -> Unit) {
         )
         TopContent()
         Spacer(modifier = Modifier.height(25.dp))
-        AddButton(1f,"Add Player", {}, Modifier)
+        AddButton(1f,"Add Player", {showPlayerDialog = true}, Modifier)
         Spacer(modifier = Modifier.height(100.dp))
         Box(
             modifier = Modifier
