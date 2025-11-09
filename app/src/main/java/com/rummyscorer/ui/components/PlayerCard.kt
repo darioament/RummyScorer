@@ -70,7 +70,7 @@ fun PlayerCard(name: String, rank: Int, score: Int){
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent, // Make button's own color transparent
-                    contentColor = Color.White
+                    contentColor = Color.Gray.copy(alpha = 0.01f)
                 ),
                 onClick = { /*TODO*/ } ) {
                 Icon(

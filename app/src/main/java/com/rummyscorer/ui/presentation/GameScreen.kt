@@ -30,7 +30,7 @@ fun GameScreen(onNavigateBack: () -> Unit){
         TopContent()
         Spacer(modifier = Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth()){
-            AddButton(0.7f,"Add Player",{})
+            AddButton(0.68f,"Add Player",{})
             Box(modifier = Modifier.
             height(60.dp)) {
                 Button(
