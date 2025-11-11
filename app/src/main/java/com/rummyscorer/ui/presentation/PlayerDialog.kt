@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.rummyscorer.domain.Player
 
 val PurpleBlueGradient = Brush.linearGradient(
     colors = listOf(
@@ -44,12 +45,14 @@ val PurpleBlueGradient = Brush.linearGradient(
 fun PlayerDialog(
     onDismissRequest: () -> Unit,
     onNavigateToGameScreen: () -> Unit,
-    //gameViewModel: GameViewModel
+    gameViewModel: GameViewModel
 ) {
     var playerName by remember { mutableStateOf("") }
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     var showGameScreen by remember { mutableStateOf(false) }
+
+
 
     val textFieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = if (playerName.isNotEmpty()) Color.Gray else MaterialTheme.colorScheme.primary,
@@ -134,7 +137,12 @@ fun PlayerDialog(
 
                     ) {
                         Button(
-                            onClick = onNavigateToGameScreen ,
+                            onClick = {
+                                if (playerName.isNotBlank()) {
+                                    gameViewModel.addPlayer(Player(name = playerName, score = 0))
+                                    onNavigateToGameScreen()
+                                }
+                               },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(

@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,10 +41,12 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun MainScreen(onNavigateToGame: () -> Unit) {
+fun MainScreen(gameViewModel: GameViewModel, onNavigateToGame: () -> Unit) {
     var showPlayerDialog by remember { mutableStateOf(false) }
+
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
@@ -105,7 +108,8 @@ fun MainScreen(onNavigateToGame: () -> Unit) {
     if(showPlayerDialog){
         PlayerDialog(
             onDismissRequest = { showPlayerDialog = false },
-            onNavigateToGameScreen = onNavigateToGame
+            onNavigateToGameScreen = onNavigateToGame,
+            gameViewModel
         )
     }
 }

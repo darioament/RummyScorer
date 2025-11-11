@@ -13,12 +13,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun GradientNumberCircle(number: Int, modifier: Modifier = Modifier) {
+fun GradientNumberCircle(number: Int?, modifier: Modifier = Modifier) {
 
     val startColor = Color(0xFFE0E0E0) // A lighter blue-grey
     val endColor = Color(0xFF3D3D3D) // A darker blue-grey
