@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.rummyscorer.ui.components.AddButton
 import com.rummyscorer.ui.components.AddPointsButton
+import com.rummyscorer.ui.components.BottomSheetContent
 import com.rummyscorer.ui.components.PlayerCard
 import com.rummyscorer.ui.components.TopContent
 import kotlinx.coroutines.launch
@@ -46,8 +47,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun GameScreen(onNavigateBack: () -> Unit,gameViewModel: GameViewModel) {
     var showPlayerDialog by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState()
-    val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }
     val playerTrackerState by gameViewModel.playerTracker.collectAsState()
     val players = playerTrackerState.players
@@ -85,7 +84,7 @@ fun GameScreen(onNavigateBack: () -> Unit,gameViewModel: GameViewModel) {
                 .fillMaxSize(),
                 contentPadding = PaddingValues(
                     bottom = 150.dp,
-                    top = 8.dp // Custom top padding, ignoring the Scaffold's top
+                    top = 8.dp
                 )) {
                 itemsIndexed(players) { index, player ->
                     PlayerCard(player.name, index + 1, player.score,
@@ -104,28 +103,6 @@ fun GameScreen(onNavigateBack: () -> Unit,gameViewModel: GameViewModel) {
         )
     }
     if (showBottomSheet) {
-        ModalBottomSheet(
-            onDismissRequest = {
-                showBottomSheet = false
-            },
-            sheetState = sheetState
-        ) {
-            Box(
-                // Use Modifier.fillMaxHeight(fraction) or Modifier.height(Dp)
-                modifier = Modifier.fillMaxHeight(0.8f) // Takes 80% of the screen height
-            ){
-                Button(onClick = {
-                    scope.launch { sheetState.hide() }.invokeOnCompletion {
-                        if (!sheetState.isVisible) {
-                            showBottomSheet = false
-                        }
-                    }
-                }) {
-                    Text("Hide bottom sheet")
-                }
-            }
-            // Sheet content
-
-        }
+        BottomSheetContent( onDismissRequest = { showBottomSheet = false })
     }
 }
