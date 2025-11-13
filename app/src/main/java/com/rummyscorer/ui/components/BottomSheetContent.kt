@@ -33,8 +33,7 @@ fun BottomSheetContent(onDismissRequest: ()-> Unit) {
         sheetState = sheetState
     ) {
         Box(
-            // Use Modifier.fillMaxHeight(fraction) or Modifier.height(Dp)
-            modifier = Modifier.fillMaxHeight(0.8f) // Takes 80% of the screen height
+            modifier = Modifier.fillMaxHeight(0.8f)
         ){
             Column(modifier = Modifier.padding(horizontal = 10.dp)){
                 Text("Add Points", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
