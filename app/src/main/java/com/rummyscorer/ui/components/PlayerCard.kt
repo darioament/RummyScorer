@@ -30,14 +30,25 @@ import androidx.compose.ui.unit.dp
 val ScoreCardGray = Color(0xFF3D3D3D)
 @Composable
 fun PlayerCard(name: String?, rank: Int?, score: Int?, onDeleteClick: () -> Unit){
+    val spotColor: Color
+    val ambientColor: Color
+
+    if (rank == 1) {
+        spotColor = Color.Yellow
+        ambientColor = Color.Yellow.copy(alpha = 0.6f)
+    } else {
+        spotColor = Color.Gray
+        ambientColor = Color.Gray.copy(alpha = 0.6f)
+    }
+
     Card(modifier = Modifier
         .fillMaxWidth().
         padding(horizontal = 20.dp, vertical = 8.dp)
         .shadow(
             elevation = 10.dp,
             shape = MaterialTheme.shapes.medium,
-            ambientColor = Color.Gray.copy(alpha = 0.6f),
-            spotColor = Color.Gray
+            ambientColor = ambientColor,
+            spotColor = spotColor
         ),
         border = BorderStroke(1.dp, Color.Gray.copy(alpha = 0.6f)),
         colors = CardDefaults

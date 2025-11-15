@@ -18,13 +18,19 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun GradientNumberCircle(number: Int?, modifier: Modifier = Modifier) {
+    val startColor: Color
+    val endColor: Color
 
-    val startColor = Color(0xFFE0E0E0) // A lighter blue-grey
-    val endColor = Color(0xFF3D3D3D) // A darker blue-grey
-
-    // val startColor = Color(0xFF8C96AD) // Lighter blue-grey
-    // val endColor = Color(0xFF5A667A)   // Darker blue-grey
-
+    // 1. Check the number and assign colors accordingly.
+    if (number == 1) {
+        // Gold/Orange gradient for the winner
+        startColor = Color(0xFFFDD835) // Yellow
+        endColor = Color(0xFFFFA000)   // Orange
+    } else {
+        // Default grey gradient for others
+        startColor = Color(0xFFE0E0E0) // A lighter grey
+        endColor = Color(0xFF3D3D3D)   // A darker grey
+    }
     Box(
         modifier = modifier
             .size(48.dp)
@@ -32,7 +38,7 @@ fun GradientNumberCircle(number: Int?, modifier: Modifier = Modifier) {
             .background(
                 brush = Brush.linearGradient(
                     colors = listOf(startColor, endColor),
-                    start = Offset(0f, 0f),
+                    start = Offset.Zero,
                     end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
                 )
             )
