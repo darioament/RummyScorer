@@ -103,6 +103,6 @@ fun GameScreen(onNavigateBack: () -> Unit,gameViewModel: GameViewModel) {
         )
     }
     if (showBottomSheet) {
-        BottomSheetContent( onDismissRequest = { showBottomSheet = false })
+        BottomSheetContent( gameViewModel, onDismissRequest = { showBottomSheet = false })
     }
 }

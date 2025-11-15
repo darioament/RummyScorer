@@ -15,24 +15,37 @@ class GameViewModel : ViewModel(){
 
     fun addPlayer(player: Player){
         _playerTracker.update { currentState ->
-            currentState.addPlayer(player)
+            currentState.addPlayer(player).sortPlayers()
         }
     }
 
     fun removePlayer(player: Player){
         _playerTracker.update{currentState ->
-            currentState.removePlayer(player)
-
+            currentState.removePlayer(player).sortPlayers()
         }
     }
 
     fun resetGameStats(){
         _playerTracker.update { currentState ->
             val resetPlayers = currentState.players.map { player ->
-                player.copy(score = 5)
+                player.copy(score = 0)
             }
 
-            currentState.copy(players = resetPlayers)
+            currentState.copy(players = resetPlayers).sortPlayers()
         }
     }
+    fun AddPointsToPlayer(name: String, points: Int){
+        _playerTracker.update { currentState ->
+            val updatedPlayers = currentState.players.map { player ->
+                if (player.name == name) {
+                    player.copy(score = player.score?.plus(points))
+                } else {
+                    player
+                }
+            }
+
+            currentState.copy(players = updatedPlayers).sortPlayers()
+        }
+    }
+
 }

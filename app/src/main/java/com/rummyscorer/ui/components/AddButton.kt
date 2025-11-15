@@ -45,7 +45,6 @@ fun AddButton(
             Color(0xFF336BFF)  // blue side
         )
     )
-    // A Box is needed to apply a gradient background to a Material Button
     Box(
         modifier = modifier
             .padding(horizontal = 24.dp) // 2. Add space from the screen edges.
@@ -76,9 +75,7 @@ fun AddButton(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(15.dp))
-                // You probably want a Text composable here too.
                 Text(text = text ,
-                    //fontWeight = FontWeight.Bold,
                     fontSize = 20.sp * width)
             }
         }
