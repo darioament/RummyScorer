@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -45,10 +46,16 @@ fun BottomSheetContent(gameViewModel: GameViewModel,onDismissRequest: ()-> Unit)
                 Spacer(modifier = Modifier.height(5.dp))
                 Text("Enter points for each player this round", style = MaterialTheme.typography.bodySmall, color = Gray)
                 Spacer(modifier = Modifier.height(15.dp))
-                for(player in players){
-                    PlayerScoreCard(player.name,player.score, {}, gameViewModel = gameViewModel )
-                    Spacer(modifier = Modifier.height(10.dp))
+                LazyColumn(){
+                    items(count = 1){
+                        for(player in players){
+                            PlayerScoreCard(player.name,player.score, {}, gameViewModel = gameViewModel )
+                            Spacer(modifier = Modifier.height(10.dp))
+                        }
+
+                    }
                 }
+
             }
 
         }

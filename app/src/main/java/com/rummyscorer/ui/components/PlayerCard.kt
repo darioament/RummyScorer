@@ -32,20 +32,24 @@ val ScoreCardGray = Color(0xFF3D3D3D)
 fun PlayerCard(name: String?, rank: Int?, score: Int?, onDeleteClick: () -> Unit){
     val spotColor: Color
     val ambientColor: Color
+    val cardBackgroundColor: Color
 
     if (rank == 1) {
-        spotColor = Color.Yellow
-        ambientColor = Color.Yellow.copy(alpha = 0.6f)
+        spotColor = Color(0xFFD5B60A)
+        ambientColor = Color(0xFFE5B80B)
+        cardBackgroundColor = Color(0xFFFFFFF0)
+
     } else {
-        spotColor = Color.Gray
-        ambientColor = Color.Gray.copy(alpha = 0.6f)
+        spotColor = Color.Black
+        ambientColor = Color.Gray.copy(alpha = 0.8f)
+        cardBackgroundColor = Color(0xFFF5F5F5)
     }
 
     Card(modifier = Modifier
         .fillMaxWidth().
         padding(horizontal = 20.dp, vertical = 8.dp)
         .shadow(
-            elevation = 10.dp,
+            elevation = 15.dp,
             shape = MaterialTheme.shapes.medium,
             ambientColor = ambientColor,
             spotColor = spotColor
@@ -53,7 +57,7 @@ fun PlayerCard(name: String?, rank: Int?, score: Int?, onDeleteClick: () -> Unit
         border = BorderStroke(1.dp, Color.Gray.copy(alpha = 0.6f)),
         colors = CardDefaults
             .cardColors(
-                containerColor = Color.White
+                containerColor = cardBackgroundColor
             )
     ){
         Row(modifier = Modifier.fillMaxWidth().padding(15.dp),
@@ -77,7 +81,6 @@ fun PlayerCard(name: String?, rank: Int?, score: Int?, onDeleteClick: () -> Unit
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent, // Make button's own color transparent
-                    contentColor = Color.Gray.copy(alpha = 0.01f)
                 ),
                 onClick = { onDeleteClick() } ) {
                 Icon(

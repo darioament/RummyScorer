@@ -10,6 +10,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -19,7 +20,6 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun AddPointsButton(onClick: () -> Unit){
-    val buttonShape = RoundedCornerShape(12.dp)
     val PurpleBlueGradient = Brush.linearGradient(
         colors = listOf(
             Color(0xFF8B2FFF), // purple side
@@ -28,22 +28,21 @@ fun AddPointsButton(onClick: () -> Unit){
     )
     Box(
         modifier = Modifier
-            .padding(horizontal = 24.dp) // 2. Add space from the screen edges.
-            .padding(horizontal = 16.dp, vertical = 30.dp)
+            .padding(horizontal = 20.dp)
             .background(
                 brush = PurpleBlueGradient,
-                shape = RoundedCornerShape(12.dp) // 1. Apply rounded shape to the background.
+                shape = RoundedCornerShape(12.dp)
             )
             .clip(RoundedCornerShape(12.dp))
     ) {
         Button(
             onClick = onClick,
             modifier = Modifier
-                .fillMaxWidth() // Button fills the Box
-                .height(65.dp),
+                .fillMaxWidth()
+                .height(50.dp),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Transparent, // Make button's own color transparent
+                containerColor = Color.Transparent,
                 contentColor = Color.White
             )
         ){
